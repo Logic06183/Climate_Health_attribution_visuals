@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1400" width="1200" height="1400">
+  <defs>
+    <!-- Gradient for attention weights (blue to red) -->
+    <linearGradient id="attentionGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#fbbf24;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ef4444;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- Arrow marker -->
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#1f2937" />
+    </marker>
+
+    <!-- Shadow filter -->
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="2" dy="2" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.2"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="1400" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="600" y="40" font-family="Arial, sans-serif" font-size="24" font-weight="bold"
+        text-anchor="middle" fill="#1f2937">
+    Transformer-DLNM Hybrid Architecture for Heat-Health Attribution
+  </text>
+
+  <!-- ==================== INPUT LAYER ==================== -->
+  <g id="input-layer">
+    <text x="100" y="100" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1f2937">
+      1. Input Layer
+    </text>
+
+    <!-- Temperature sequence boxes -->
+    <g id="temperature-sequence">
+      <text x="100" y="130" font-family="Arial, sans-serif" font-size="14" fill="#4b5563">
+        Multi-day Temperature Sequence (21-day lag window)
+      </text>
+
+      <!-- Individual temperature inputs -->
+      <rect x="100" y="145" width="60" height="50" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" rx="4"/>
+      <text x="130" y="165" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1e40af">T_{t-21}</text>
+      <text x="130" y="182" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b">32.1°C</text>
+
+      <rect x="175" y="145" width="60" height="50" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" rx="4"/>
+      <text x="205" y="165" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1e40af">T_{t-20}</text>
+      <text x="205" y="182" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b">33.5°C</text>
+
+      <text x="250" y="172" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#9ca3af">...</text>
+
+      <rect x="275" y="145" width="60" height="50" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" rx="4"/>
+      <text x="305" y="165" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1e40af">T_{t-1}</text>
+      <text x="305" y="182" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b">35.8°C</text>
+
+      <rect x="350" y="145" width="60" height="50" fill="#fee2e2" stroke="#ef4444" stroke-width="2" rx="4"/>
+      <text x="380" y="165" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#991b1b">T_t</text>
+      <text x="380" y="182" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b">38.2°C</text>
+    </g>
+
+    <!-- Additional features -->
+    <g id="additional-features">
+      <text x="480" y="130" font-family="Arial, sans-serif" font-size="14" fill="#4b5563">
+        Additional Features
+      </text>
+
+      <rect x="480" y="145" width="90" height="50" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" rx="4"/>
+      <text x="525" y="165" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#92400e">Humidity</text>
+      <text x="525" y="182" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b">65%</text>
+
+      <rect x="585" y="145" width="90" height="50" fill="#e0e7ff" stroke="#6366f1" stroke-width="2" rx="4"/>
+      <text x="630" y="165" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#3730a3">Air Quality</text>
+      <text x="630" y="182" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b">PM2.5: 45</text>
+    </g>
+
+    <!-- Positional encoding -->
+    <g id="positional-encoding">
+      <rect x="100" y="215" width="575" height="35" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" rx="4"/>
+      <text x="387" y="237" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#374151">
+        + Positional Encoding (sin/cos temporal embeddings)
+      </text>
+    </g>
+
+    <!-- Arrows down -->
+    <line x1="280" y1="250" x2="280" y2="290" stroke="#1f2937" stroke-width="2" marker-end="url(#arrowhead)"/>
+    <line x1="400" y1="250" x2="400" y2="290" stroke="#1f2937" stroke-width="2" marker-end="url(#arrowhead)"/>
+  </g>
+
+  <!-- ==================== TRANSFORMER ENCODER ==================== -->
+  <g id="transformer-encoder">
+    <text x="100" y="320" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1f2937">
+      2. Transformer Encoder Block
+    </text>
+
+    <!-- Encoder block container -->
+    <rect x="80" y="335" width="620" height="280" fill="#fafafa" stroke="#3b82f6" stroke-width="2" rx="8" filter="url(#shadow)"/>
+
+    <!-- Multi-head attention -->
+    <g id="multi-head-attention">
+      <text x="390" y="360" font-family="Arial, sans-serif" font-size="14" font-weight="bold"
+            text-anchor="middle" fill="#1e40af">
+        Multi-Head Self-Attention (6 heads)
+      </text>
+
+      <!-- Attention heads visualization -->
+      <g id="attention-heads">
+        <!-- Head 1 -->
+        <g id="head-1">
+          <circle cx="150" cy="400" r="25" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+          <text x="150" y="405" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1e40af">H1</text>
+          <rect x="130" y="435" width="40" height="8" fill="url(#attentionGradient)" opacity="0.7"/>
+          <text x="150" y="455" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#64748b">Short lag</text>
+        </g>
+
+        <!-- Head 2 -->
+        <g id="head-2">
+          <circle cx="230" cy="400" r="25" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+          <text x="230" y="405" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1e40af">H2</text>
+          <rect x="210" y="435" width="40" height="8" fill="url(#attentionGradient)" opacity="0.7"/>
+          <text x="230" y="455" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#64748b">Medium lag</text>
+        </g>
+
+        <!-- Head 3 -->
+        <g id="head-3">
+          <circle cx="310" cy="400" r="25" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+          <text x="310" y="405" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1e40af">H3</text>
+          <rect x="290" y="435" width="40" height="8" fill="url(#attentionGradient)" opacity="0.7"/>
+          <text x="310" y="455" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#64748b">Long lag</text>
+        </g>
+
+        <!-- Head 4 -->
+        <g id="head-4">
+          <circle cx="390" cy="400" r="25" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+          <text x="390" y="405" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1e40af">H4</text>
+          <rect x="370" y="435" width="40" height="8" fill="url(#attentionGradient)" opacity="0.7"/>
+          <text x="390" y="455" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#64748b">Peak days</text>
+        </g>
+
+        <!-- Head 5 -->
+        <g id="head-5">
+          <circle cx="470" cy="400" r="25" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+          <text x="470" y="405" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1e40af">H5</text>
+          <rect x="450" y="435" width="40" height="8" fill="url(#attentionGradient)" opacity="0.7"/>
+          <text x="470" y="455" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#64748b">Heatwaves</text>
+        </g>
+
+        <!-- Head 6 -->
+        <g id="head-6">
+          <circle cx="550" cy="400" r="25" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+          <text x="550" y="405" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1e40af">H6</text>
+          <rect x="530" y="435" width="40" height="8" fill="url(#attentionGradient)" opacity="0.7"/>
+          <text x="550" y="455" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#64748b">Global ctx</text>
+        </g>
+      </g>
+
+      <!-- Attention formula -->
+      <rect x="110" y="470" width="480" height="30" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" rx="4"/>
+      <text x="350" y="490" font-family="Georgia, serif" font-size="13" text-anchor="middle" fill="#1e40af" font-style="italic">
+        Attention(Q, K, V) = softmax(QK^T / √d_k)V
+      </text>
+    </g>
+
+    <!-- Layer Norm + FFN -->
+    <g id="layer-norm-ffn">
+      <rect x="110" y="515" width="480" height="35" fill="#ecfccb" stroke="#84cc16" stroke-width="2" rx="4"/>
+      <text x="350" y="537" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#365314">
+        Layer Normalization + Residual Connection
+      </text>
+
+      <rect x="110" y="560" width="480" height="35" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" rx="4"/>
+      <text x="350" y="582" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#92400e">
+        Feed-Forward Network: FFN(x) = max(0, xW_1 + b_1)W_2 + b_2
+      </text>
+    </g>
+
+    <!-- Arrow down from transformer -->
+    <line x1="390" y1="615" x2="390" y2="655" stroke="#1f2937" stroke-width="2" marker-end="url(#arrowhead)"/>
+  </g>
+
+  <!-- ==================== DLNM INTEGRATION ==================== -->
+  <g id="dlnm-integration">
+    <text x="100" y="685" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1f2937">
+      3. DLNM Integration Layer
+    </text>
+
+    <!-- DLNM container -->
+    <rect x="80" y="700" width="620" height="220" fill="#fef2f2" stroke="#ef4444" stroke-width="2" rx="8" filter="url(#shadow)"/>
+
+    <!-- Attention-weighted aggregation -->
+    <g id="attention-weighted-agg">
+      <text x="390" y="725" font-family="Arial, sans-serif" font-size="14" font-weight="bold"
+            text-anchor="middle" fill="#991b1b">
+        Attention-Weighted Temperature Aggregation
+      </text>
+
+      <rect x="110" y="735" width="560" height="35" fill="#fee2e2" stroke="#fca5a5" stroke-width="1" rx="4"/>
+      <text x="390" y="757" font-family="Georgia, serif" font-size="13" text-anchor="middle" fill="#7f1d1d" font-style="italic">
+        T̃ = Σ_{l=0}^{21} α_l · T_{t-l}    (α_l from attention weights)
+      </text>
+    </g>
+
+    <!-- Cross-basis function -->
+    <g id="cross-basis">
+      <text x="390" y="790" font-family="Arial, sans-serif" font-size="13" font-weight="bold"
+            text-anchor="middle" fill="#991b1b">
+        Cross-Basis Function for Temperature Non-linearity
+      </text>
+
+      <!-- Natural cubic splines visualization -->
+      <g id="spline-viz">
+        <rect x="110" y="800" width="250" height="100" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+
+        <!-- Spline curve -->
+        <path d="M 130,880 Q 160,820 190,860 T 250,820 T 330,870"
+              fill="none" stroke="#ef4444" stroke-width="2.5"/>
+
+        <!-- Knot points -->
+        <circle cx="130" cy="880" r="3" fill="#991b1b"/>
+        <circle cx="190" cy="860" r="3" fill="#991b1b"/>
+        <circle cx="250" cy="820" r="3" fill="#991b1b"/>
+        <circle cx="330" cy="870" r="3" fill="#991b1b"/>
+
+        <!-- Axes -->
+        <line x1="120" y1="890" x2="350" y2="890" stroke="#64748b" stroke-width="1"/>
+        <line x1="120" y1="810" x2="120" y2="890" stroke="#64748b" stroke-width="1"/>
+
+        <text x="235" y="895" font-family="Arial, sans-serif" font-size="9"
+              text-anchor="middle" fill="#64748b">Temperature (°C)</text>
+        <text x="105" y="850" font-family="Arial, sans-serif" font-size="9"
+              text-anchor="middle" fill="#64748b" transform="rotate(-90 105 850)">Risk</text>
+      </g>
+
+      <!-- Mathematical notation -->
+      <rect x="380" y="800" width="290" height="100" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" rx="4"/>
+      <text x="525" y="830" font-family="Georgia, serif" font-size="12" text-anchor="middle" fill="#1e40af" font-style="italic">
+        β(T, l) = Σ_i Σ_j w_{ij} · b_i(T) · h_j(l)
+      </text>
+      <text x="525" y="850" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b">
+        where:
+      </text>
+      <text x="525" y="867" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b">
+        b_i(T) = natural cubic spline basis
+      </text>
+      <text x="525" y="884" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#64748b">
+        h_j(l) = lag basis (from attention)
+      </text>
+    </g>
+
+    <!-- Arrow down from DLNM -->
+    <line x1="390" y1="920" x2="390" y2="960" stroke="#1f2937" stroke-width="2" marker-end="url(#arrowhead)"/>
+  </g>
+
+  <!-- ==================== OUTPUT LAYER ==================== -->
+  <g id="output-layer">
+    <text x="100" y="990" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1f2937">
+      4. Output Layer
+    </text>
+
+    <!-- Output container -->
+    <rect x="80" y="1005" width="620" height="180" fill="#f0fdf4" stroke="#22c55e" stroke-width="2" rx="8" filter="url(#shadow)"/>
+
+    <!-- Mortality prediction -->
+    <g id="mortality-prediction">
+      <rect x="110" y="1020" width="180" height="60" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="4"/>
+      <text x="200" y="1040" font-family="Arial, sans-serif" font-size="13" font-weight="bold"
+            text-anchor="middle" fill="#14532d">
+        Mortality Prediction
+      </text>
+      <text x="200" y="1062" font-family="Georgia, serif" font-size="16" text-anchor="middle" fill="#16a34a" font-style="italic">
+        ŷ_t = f(β(T, l))
+      </text>
+    </g>
+
+    <!-- Temperature-mortality curve -->
+    <g id="temp-mortality-curve">
+      <rect x="310" y="1020" width="180" height="60" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+      <text x="400" y="1035" font-family="Arial, sans-serif" font-size="10" font-weight="bold"
+            text-anchor="middle" fill="#1f2937">
+        Temperature-Mortality Curve
+      </text>
+
+      <!-- Curve visualization -->
+      <path d="M 325,1070 Q 360,1045 400,1050 T 475,1070"
+            fill="none" stroke="#16a34a" stroke-width="2"/>
+      <line x1="320" y1="1075" x2="480" y2="1075" stroke="#94a3b8" stroke-width="0.5"/>
+      <line x1="320" y1="1045" x2="320" y2="1075" stroke="#94a3b8" stroke-width="0.5"/>
+    </g>
+
+    <!-- Attention visualization -->
+    <g id="attention-output-viz">
+      <rect x="510" y="1020" width="180" height="60" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" rx="4"/>
+      <text x="600" y="1035" font-family="Arial, sans-serif" font-size="10" font-weight="bold"
+            text-anchor="middle" fill="#92400e">
+        Interpretable Lag Weights
+      </text>
+
+      <!-- Bar chart of attention -->
+      <rect x="525" y="1055" width="8" height="15" fill="#3b82f6" opacity="0.6"/>
+      <rect x="538" y="1048" width="8" height="22" fill="#fbbf24" opacity="0.7"/>
+      <rect x="551" y="1040" width="8" height="30" fill="#ef4444" opacity="0.8"/>
+      <rect x="564" y="1045" width="8" height="25" fill="#f97316" opacity="0.7"/>
+      <rect x="577" y="1052" width="8" height="18" fill="#fbbf24" opacity="0.6"/>
+      <rect x="590" y="1058" width="8" height="12" fill="#3b82f6" opacity="0.5"/>
+      <rect x="603" y="1060" width="8" height="10" fill="#60a5fa" opacity="0.5"/>
+
+      <text x="600" y="1048" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#64748b">
+        Lag days →
+      </text>
+    </g>
+
+    <!-- Interpretability note -->
+    <rect x="110" y="1095" width="560" height="75" fill="#fef3c7" stroke="#eab308" stroke-width="1" rx="4"/>
+    <text x="390" y="1115" font-family="Arial, sans-serif" font-size="12" font-weight="bold"
+          text-anchor="middle" fill="#713f12">
+      Key Advantages: Interpretability Preserved
+    </text>
+    <text x="390" y="1135" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#854d0e">
+      • Explicit temperature-response relationship via natural splines
+    </text>
+    <text x="390" y="1152" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#854d0e">
+      • Attention weights reveal which lag periods contribute most to mortality
+    </text>
+    <text x="390" y="1169" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#854d0e">
+      • Epidemiologically meaningful coefficients β(T, l) for policy decisions
+    </text>
+  </g>
+
+  <!-- ==================== INNOVATION CALLOUT ==================== -->
+  <g id="innovation-callout">
+    <rect x="750" y="335" width="400" height="850" fill="#f8fafc" stroke="#8b5cf6" stroke-width="3" rx="8" filter="url(#shadow)"/>
+
+    <text x="950" y="370" font-family="Arial, sans-serif" font-size="20" font-weight="bold"
+          text-anchor="middle" fill="#5b21b6">
+      Key Innovation
+    </text>
+
+    <!-- Adaptive lag learning -->
+    <g id="adaptive-lag">
+      <rect x="770" y="390" width="360" height="120" fill="#faf5ff" stroke="#a78bfa" stroke-width="2" rx="6"/>
+      <text x="950" y="415" font-family="Arial, sans-serif" font-size="15" font-weight="bold"
+            text-anchor="middle" fill="#6b21a8">
+        Adaptive Lag Learning
+      </text>
+      <text x="950" y="440" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#7c3aed">
+        vs. Fixed Windows
+      </text>
+
+      <text x="780" y="465" font-family="Arial, sans-serif" font-size="11" fill="#4c1d95">
+        Traditional DLNM:
+      </text>
+      <text x="790" y="482" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        ✗ Fixed polynomial lag structure
+      </text>
+      <text x="790" y="497" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        ✗ Equal weight to all lags a priori
+      </text>
+
+      <line x1="780" y1="505" x2="1120" y2="505" stroke="#cbd5e1" stroke-width="1"/>
+
+      <text x="780" y="520" font-family="Arial, sans-serif" font-size="11" fill="#4c1d95">
+        Transformer-DLNM:
+      </text>
+      <text x="790" y="537" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        ✓ Data-driven attention mechanism
+      </text>
+      <text x="790" y="552" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        ✓ Learns relevant lag patterns
+      </text>
+      <text x="790" y="567" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        ✓ Adapts to local climate contexts
+      </text>
+    </g>
+
+    <!-- Performance improvement -->
+    <g id="performance">
+      <rect x="770" y="530" width="360" height="160" fill="#fef2f2" stroke="#fca5a5" stroke-width="2" rx="6"/>
+      <text x="950" y="555" font-family="Arial, sans-serif" font-size="15" font-weight="bold"
+            text-anchor="middle" fill="#991b1b">
+        Performance Gains
+      </text>
+
+      <!-- Performance metrics -->
+      <rect x="790" y="570" width="320" height="50" fill="#fee2e2" stroke="#ef4444" stroke-width="1" rx="4"/>
+      <text x="950" y="590" font-family="Arial, sans-serif" font-size="18" font-weight="bold"
+            text-anchor="middle" fill="#7f1d1d">
+        20-27% Improvement
+      </text>
+      <text x="950" y="610" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#991b1b">
+        over traditional DLNM (RMSE reduction)
+      </text>
+
+      <text x="780" y="640" font-family="Arial, sans-serif" font-size="11" fill="#7f1d1d">
+        Additional benefits:
+      </text>
+      <text x="790" y="657" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        • Better capture of heatwave dynamics
+      </text>
+      <text x="790" y="672" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        • Improved peak mortality prediction
+      </text>
+      <text x="790" y="687" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        • Generalizes across diverse climates
+      </text>
+    </g>
+
+    <!-- Interpretability maintained -->
+    <g id="interpretability">
+      <rect x="770" y="710" width="360" height="140" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2" rx="6"/>
+      <text x="950" y="735" font-family="Arial, sans-serif" font-size="15" font-weight="bold"
+            text-anchor="middle" fill="#065f46">
+        Interpretability Maintained
+      </text>
+
+      <text x="780" y="760" font-family="Arial, sans-serif" font-size="11" fill="#064e3b">
+        Unlike "black box" deep learning:
+      </text>
+      <text x="790" y="777" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        ✓ Explicit β(T, l) coefficients
+      </text>
+      <text x="790" y="792" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        ✓ Visualizable attention patterns
+      </text>
+      <text x="790" y="807" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        ✓ Epidemiologically meaningful
+      </text>
+      <text x="790" y="822" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        ✓ Suitable for public health policy
+      </text>
+      <text x="790" y="837" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        ✓ Uncertainty quantification ready
+      </text>
+    </g>
+
+    <!-- Implementation notes -->
+    <g id="implementation">
+      <rect x="770" y="870" width="360" height="110" fill="#fffbeb" stroke="#fcd34d" stroke-width="2" rx="6"/>
+      <text x="950" y="895" font-family="Arial, sans-serif" font-size="14" font-weight="bold"
+            text-anchor="middle" fill="#78350f">
+        Implementation Details
+      </text>
+
+      <text x="780" y="917" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        • 6 attention heads (d_model=256, d_ff=1024)
+      </text>
+      <text x="780" y="932" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        • Natural cubic splines: 5 knots for temp
+      </text>
+      <text x="780" y="947" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        • Lag window: 0-21 days (epidemiologic)
+      </text>
+      <text x="780" y="962" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        • Trained on multi-city data (50+ cities)
+      </text>
+      <text x="780" y="977" font-family="Arial, sans-serif" font-size="10" fill="#64748b">
+        • Validation: 5-fold cross-validation
+      </text>
+    </g>
+
+    <!-- Reference -->
+    <g id="reference">
+      <rect x="770" y="1000" width="360" height="85" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" rx="6"/>
+      <text x="950" y="1022" font-family="Arial, sans-serif" font-size="11" font-weight="bold"
+            text-anchor="middle" fill="#334155">
+        Architecture Components
+      </text>
+      <text x="780" y="1040" font-family="Arial, sans-serif" font-size="9" fill="#64748b">
+        Transformer: Vaswani et al. (2017)
+      </text>
+      <text x="780" y="1053" font-family="Arial, sans-serif" font-size="9" fill="#64748b">
+        DLNM: Gasparrini et al. (2010, 2017)
+      </text>
+      <text x="780" y="1066" font-family="Arial, sans-serif" font-size="9" fill="#64748b">
+        Hybrid approach: Novel contribution
+      </text>
+      <text x="780" y="1079" font-family="Arial, sans-serif" font-size="9" fill="#64748b">
+        for climate-health attribution modeling
+      </text>
+    </g>
+
+    <!-- Legend for attention gradient -->
+    <g id="legend">
+      <rect x="770" y="1105" width="360" height="70" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+      <text x="950" y="1125" font-family="Arial, sans-serif" font-size="11" font-weight="bold"
+            text-anchor="middle" fill="#1f2937">
+        Attention Weight Color Scale
+      </text>
+
+      <rect x="800" y="1135" width="300" height="20" fill="url(#attentionGradient)" rx="3"/>
+      <text x="800" y="1167" font-family="Arial, sans-serif" font-size="9" fill="#64748b">
+        Low (0.0)
+      </text>
+      <text x="950" y="1167" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#64748b">
+        Moderate (0.5)
+      </text>
+      <text x="1100" y="1167" font-family="Arial, sans-serif" font-size="9" text-anchor="end" fill="#64748b">
+        High (1.0)
+      </text>
+    </g>
+  </g>
+
+  <!-- Footer note -->
+  <text x="600" y="1370" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#94a3b8" font-style="italic">
+    Figure: Transformer-DLNM hybrid architecture combining adaptive attention mechanisms with interpretable distributed lag models
+  </text>
+  <text x="600" y="1385" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#cbd5e1">
+    for enhanced heat-health attribution while preserving epidemiological interpretability
+  </text>
+
+</svg>

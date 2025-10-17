@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1600" style="background-color: white;">
+  <defs>
+    <!-- Gradients for visual depth -->
+    <linearGradient id="treatmentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#9b59b6;stop-opacity:0.9" />
+      <stop offset="100%" style="stop-color:#8e44ad;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="outcomeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#27ae60;stop-opacity:0.9" />
+      <stop offset="100%" style="stop-color:#229954;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="confounderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3498db;stop-opacity:0.9" />
+      <stop offset="100%" style="stop-color:#2980b9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="modelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ecf0f1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#bdc3c7;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- Marker for arrows -->
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#2c3e50" />
+    </marker>
+    <marker id="arrowheadPurple" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#9b59b6" />
+    </marker>
+    <marker id="arrowheadBlue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#3498db" />
+    </marker>
+
+    <!-- Drop shadow filter -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="2" dy="2" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.3"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Title -->
+  <text x="700" y="40" font-family="Arial, sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#2c3e50">
+    Causal Machine Learning Framework for Climate Attribution
+  </text>
+  <text x="700" y="65" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#7f8c8d">
+    Heterogeneous Treatment Effect Estimation with Doubly Robust Methods
+  </text>
+
+  <!-- ============================================ -->
+  <!-- SECTION 1: CAUSAL FRAMEWORK (DAG) -->
+  <!-- ============================================ -->
+  <g id="causal-dag">
+    <!-- Section title -->
+    <rect x="50" y="90" width="1300" height="35" fill="#34495e" rx="5"/>
+    <text x="700" y="113" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="white">
+      1. Causal Framework: Directed Acyclic Graph (DAG)
+    </text>
+
+    <!-- Treatment Node -->
+    <ellipse cx="300" cy="230" rx="110" ry="50" fill="url(#treatmentGrad)" stroke="#8e44ad" stroke-width="3" filter="url(#shadow)"/>
+    <text x="300" y="220" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">Treatment (T)</text>
+    <text x="300" y="240" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="white">Temperature Anomaly</text>
+    <text x="300" y="255" font-family="Arial, sans-serif" font-size="10" font-style="italic" text-anchor="middle" fill="#ecf0f1">ΔT_anthropogenic</text>
+
+    <!-- Outcome Node -->
+    <ellipse cx="1100" cy="230" rx="90" ry="45" fill="url(#outcomeGrad)" stroke="#229954" stroke-width="3" filter="url(#shadow)"/>
+    <text x="1100" y="225" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">Outcome (Y)</text>
+    <text x="1100" y="245" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="white">Mortality</text>
+
+    <!-- Confounder Nodes -->
+    <g id="confounders">
+      <!-- Age -->
+      <ellipse cx="450" cy="150" rx="60" ry="35" fill="url(#confounderGrad)" stroke="#2980b9" stroke-width="2" filter="url(#shadow)"/>
+      <text x="450" y="148" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="white">Age</text>
+      <text x="450" y="162" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#ecf0f1">(X₁)</text>
+
+      <!-- SES -->
+      <ellipse cx="600" cy="130" rx="60" ry="35" fill="url(#confounderGrad)" stroke="#2980b9" stroke-width="2" filter="url(#shadow)"/>
+      <text x="600" y="128" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="white">SES</text>
+      <text x="600" y="142" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#ecf0f1">(X₂)</text>
+
+      <!-- Healthcare Access -->
+      <ellipse cx="750" cy="130" rx="80" ry="35" fill="url(#confounderGrad)" stroke="#2980b9" stroke-width="2" filter="url(#shadow)"/>
+      <text x="750" y="128" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="white">Healthcare Access</text>
+      <text x="750" y="142" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#ecf0f1">(X₃)</text>
+
+      <!-- Baseline Health -->
+      <ellipse cx="900" cy="150" rx="75" ry="35" fill="url(#confounderGrad)" stroke="#2980b9" stroke-width="2" filter="url(#shadow)"/>
+      <text x="900" y="148" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="white">Baseline Health</text>
+      <text x="900" y="162" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#ecf0f1">(X₄)</text>
+
+      <!-- Air Quality -->
+      <ellipse cx="700" cy="320" rx="70" ry="35" fill="url(#confounderGrad)" stroke="#2980b9" stroke-width="2" filter="url(#shadow)"/>
+      <text x="700" y="318" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="white">Air Quality</text>
+      <text x="700" y="332" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#ecf0f1">(X₅)</text>
+    </g>
+
+    <!-- DAG Arrows -->
+    <!-- Confounders to Treatment -->
+    <path d="M 410 175 L 360 205" stroke="#3498db" stroke-width="2.5" fill="none" marker-end="url(#arrowheadBlue)"/>
+    <path d="M 560 145 L 400 210" stroke="#3498db" stroke-width="2.5" fill="none" marker-end="url(#arrowheadBlue)"/>
+    <path d="M 685 150 L 405 215" stroke="#3498db" stroke-width="2.5" fill="none" marker-end="url(#arrowheadBlue)"/>
+    <path d="M 835 170 L 405 220" stroke="#3498db" stroke-width="2.5" fill="none" marker-end="url(#arrowheadBlue)"/>
+    <path d="M 650 300 L 395 245" stroke="#3498db" stroke-width="2.5" fill="none" marker-end="url(#arrowheadBlue)"/>
+
+    <!-- Confounders to Outcome -->
+    <path d="M 505 165 L 1015 215" stroke="#3498db" stroke-width="2.5" fill="none" marker-end="url(#arrowheadBlue)"/>
+    <path d="M 655 145 L 1015 215" stroke="#3498db" stroke-width="2.5" fill="none" marker-end="url(#arrowheadBlue)"/>
+    <path d="M 825 145 L 1015 215" stroke="#3498db" stroke-width="2.5" fill="none" marker-end="url(#arrowheadBlue)"/>
+    <path d="M 965 170 L 1020 210" stroke="#3498db" stroke-width="2.5" fill="none" marker-end="url(#arrowheadBlue)"/>
+    <path d="M 760 310 L 1015 245" stroke="#3498db" stroke-width="2.5" fill="none" marker-end="url(#arrowheadBlue)"/>
+
+    <!-- Treatment to Outcome (causal effect) -->
+    <path d="M 410 230 L 1005 230" stroke="#9b59b6" stroke-width="4" fill="none" marker-end="url(#arrowheadPurple)"/>
+    <text x="700" y="215" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#8e44ad">τ(X) = Causal Effect</text>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- SECTION 2: DOUBLY ROBUST ESTIMATION -->
+  <!-- ============================================ -->
+  <g id="doubly-robust">
+    <!-- Section title -->
+    <rect x="50" y="380" width="1300" height="35" fill="#34495e" rx="5"/>
+    <text x="700" y="403" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="white">
+      2. Doubly Robust Estimation: Two Parallel Pathways
+    </text>
+
+    <!-- Left Pathway: Propensity Score Model -->
+    <g id="propensity-pathway">
+      <rect x="100" y="440" width="520" height="320" fill="#f8f9fa" stroke="#34495e" stroke-width="2" rx="10" filter="url(#shadow)"/>
+      <rect x="100" y="440" width="520" height="45" fill="#e74c3c" rx="10"/>
+      <text x="360" y="468" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="white">
+        Left Pathway: Propensity Score Model
+      </text>
+
+      <!-- Input -->
+      <rect x="130" y="510" width="460" height="50" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="5"/>
+      <text x="360" y="540" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">
+        Input: Covariates X = {Age, SES, Healthcare, Health, Air Quality}
+      </text>
+
+      <!-- Arrow down -->
+      <path d="M 360 560 L 360 590" stroke="#2c3e50" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+
+      <!-- Model -->
+      <rect x="180" y="590" width="360" height="80" fill="url(#modelGrad)" stroke="#7f8c8d" stroke-width="2" rx="8"/>
+      <text x="360" y="615" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">
+        Model: Gradient Boosting Classifier
+      </text>
+      <text x="360" y="635" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#34495e">
+        Estimates probability of treatment assignment
+      </text>
+      <text x="360" y="652" font-family="Arial, sans-serif" font-size="10" font-style="italic" text-anchor="middle" fill="#7f8c8d">
+        P(T=1|X) based on observed covariates
+      </text>
+
+      <!-- Arrow down -->
+      <path d="M 360 670 L 360 700" stroke="#2c3e50" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+
+      <!-- Output -->
+      <rect x="180" y="700" width="360" height="45" fill="#e67e22" stroke="#d35400" stroke-width="2" rx="5"/>
+      <text x="360" y="728" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">
+        Output: e(X) = P(High Temperature | X)
+      </text>
+    </g>
+
+    <!-- Right Pathway: Outcome Model -->
+    <g id="outcome-pathway">
+      <rect x="780" y="440" width="520" height="320" fill="#f8f9fa" stroke="#34495e" stroke-width="2" rx="10" filter="url(#shadow)"/>
+      <rect x="780" y="440" width="520" height="45" fill="#27ae60" rx="10"/>
+      <text x="1040" y="468" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="white">
+        Right Pathway: Outcome Model
+      </text>
+
+      <!-- Input -->
+      <rect x="810" y="510" width="460" height="50" fill="#9b59b6" stroke="#8e44ad" stroke-width="2" rx="5"/>
+      <text x="1040" y="530" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">
+        Input: Covariates X + Treatment T
+      </text>
+      <text x="1040" y="548" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#ecf0f1">
+        {Age, SES, Healthcare, Health, Air Quality, ΔT}
+      </text>
+
+      <!-- Arrow down -->
+      <path d="M 1040 560 L 1040 590" stroke="#2c3e50" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+
+      <!-- Model -->
+      <rect x="860" y="590" width="360" height="80" fill="url(#modelGrad)" stroke="#7f8c8d" stroke-width="2" rx="8"/>
+      <text x="1040" y="615" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3e50">
+        Model: XGBoost Regressor
+      </text>
+      <text x="1040" y="635" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#34495e">
+        Predicts outcome given covariates &amp; treatment
+      </text>
+      <text x="1040" y="652" font-family="Arial, sans-serif" font-size="10" font-style="italic" text-anchor="middle" fill="#7f8c8d">
+        E[Y|X,T] conditional on all inputs
+      </text>
+
+      <!-- Arrow down -->
+      <path d="M 1040 670 L 1040 700" stroke="#2c3e50" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+
+      <!-- Output -->
+      <rect x="860" y="700" width="360" height="45" fill="#16a085" stroke="#138d75" stroke-width="2" rx="5"/>
+      <text x="1040" y="728" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">
+        Output: μ(X, T) = E[Mortality | X, T]
+      </text>
+    </g>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- SECTION 3: INTEGRATION LAYER -->
+  <!-- ============================================ -->
+  <g id="integration-layer">
+    <!-- Section title -->
+    <rect x="50" y="795" width="1300" height="35" fill="#34495e" rx="5"/>
+    <text x="700" y="818" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="white">
+      3. Integration: Doubly Robust Estimator
+    </text>
+
+    <!-- Convergence arrows -->
+    <path d="M 360 770 L 600 855" stroke="#e67e22" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+    <path d="M 1040 770 L 800 855" stroke="#16a085" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+
+    <!-- Integration box -->
+    <rect x="300" y="850" width="800" height="140" fill="#fff5e6" stroke="#f39c12" stroke-width="3" rx="10" filter="url(#shadow)"/>
+
+    <!-- Formula -->
+    <text x="700" y="885" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#d35400">
+      Doubly Robust Estimator:
+    </text>
+
+    <!-- Main DR formula -->
+    <text x="700" y="925" font-family="Georgia, serif" font-size="16" text-anchor="middle" fill="#2c3e50">
+      τ̂_DR(X) = μ̂(X,1) - μ̂(X,0) +
+    </text>
+    <text x="700" y="950" font-family="Georgia, serif" font-size="14" text-anchor="middle" fill="#2c3e50">
+      T · (Y - μ̂(X,1)) / ê(X) - (1-T) · (Y - μ̂(X,0)) / (1 - ê(X))
+    </text>
+
+    <!-- Robustness note -->
+    <text x="700" y="975" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#27ae60">
+      ✓ Robust to misspecification of either model (propensity or outcome)
+    </text>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- SECTION 4: HETEROGENEOUS TREATMENT EFFECTS -->
+  <!-- ============================================ -->
+  <g id="heterogeneous-effects">
+    <!-- Section title -->
+    <rect x="50" y="1020" width="900" height="35" fill="#34495e" rx="5"/>
+    <text x="500" y="1043" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="white">
+      4. Heterogeneous Treatment Effects: CATE by Subpopulation
+    </text>
+
+    <!-- Arrow from integration -->
+    <path d="M 700 990 L 500 1020" stroke="#f39c12" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+
+    <!-- Panel 1: Age 65+ -->
+    <g id="panel-age65">
+      <rect x="80" y="1075" width="260" height="240" fill="#fff5f5" stroke="#c0392b" stroke-width="2" rx="8" filter="url(#shadow)"/>
+      <rect x="80" y="1075" width="260" height="40" fill="#e74c3c" rx="8"/>
+      <text x="210" y="1100" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">
+        Age 65+ (High Risk)
+      </text>
+
+      <!-- Bar chart -->
+      <rect x="110" y="1140" width="180" height="30" fill="#e8e8e8" stroke="#bdc3c7" stroke-width="1" rx="3"/>
+      <rect x="110" y="1140" width="165" height="30" fill="#c0392b" stroke="#a93226" stroke-width="1" rx="3"/>
+
+      <!-- Error bars -->
+      <line x1="275" y1="1148" x2="285" y2="1148" stroke="#2c3e50" stroke-width="2"/>
+      <line x1="280" y1="1148" x2="280" y2="1162" stroke="#2c3e50" stroke-width="2"/>
+      <line x1="275" y1="1162" x2="285" y2="1162" stroke="#2c3e50" stroke-width="2"/>
+
+      <!-- Value label -->
+      <text x="210" y="1160" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="white">
+        CATE = 12.5
+      </text>
+
+      <!-- Statistics -->
+      <text x="210" y="1200" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#2c3e50">
+        95% CI: [10.2, 14.8]
+      </text>
+      <text x="210" y="1220" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#7f8c8d">
+        Additional deaths per 100k
+      </text>
+      <text x="210" y="1235" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#7f8c8d">
+        per 1°C warming
+      </text>
+
+      <!-- Sample size -->
+      <text x="210" y="1295" font-family="Arial, sans-serif" font-size="9" font-style="italic" text-anchor="middle" fill="#95a5a6">
+        n = 8,432 individuals
+      </text>
+    </g>
+
+    <!-- Panel 2: Age 45-64 -->
+    <g id="panel-age45-64">
+      <rect x="370" y="1075" width="260" height="240" fill="#fffaf0" stroke="#d68910" stroke-width="2" rx="8" filter="url(#shadow)"/>
+      <rect x="370" y="1075" width="260" height="40" fill="#e67e22" rx="8"/>
+      <text x="500" y="1100" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">
+        Age 45-64 (Medium Risk)
+      </text>
+
+      <!-- Bar chart -->
+      <rect x="400" y="1140" width="180" height="30" fill="#e8e8e8" stroke="#bdc3c7" stroke-width="1" rx="3"/>
+      <rect x="400" y="1140" width="100" height="30" fill="#e67e22" stroke="#d68910" stroke-width="1" rx="3"/>
+
+      <!-- Error bars -->
+      <line x1="500" y1="1148" x2="510" y2="1148" stroke="#2c3e50" stroke-width="2"/>
+      <line x1="505" y1="1148" x2="505" y2="1162" stroke="#2c3e50" stroke-width="2"/>
+      <line x1="500" y1="1162" x2="510" y2="1162" stroke="#2c3e50" stroke-width="2"/>
+
+      <!-- Value label -->
+      <text x="450" y="1160" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="white">
+        CATE = 6.8
+      </text>
+
+      <!-- Statistics -->
+      <text x="500" y="1200" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#2c3e50">
+        95% CI: [5.1, 8.5]
+      </text>
+      <text x="500" y="1220" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#7f8c8d">
+        Additional deaths per 100k
+      </text>
+      <text x="500" y="1235" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#7f8c8d">
+        per 1°C warming
+      </text>
+
+      <!-- Sample size -->
+      <text x="500" y="1295" font-family="Arial, sans-serif" font-size="9" font-style="italic" text-anchor="middle" fill="#95a5a6">
+        n = 12,156 individuals
+      </text>
+    </g>
+
+    <!-- Panel 3: Age 18-44 -->
+    <g id="panel-age18-44">
+      <rect x="660" y="1075" width="260" height="240" fill="#fffef0" stroke="#b7950b" stroke-width="2" rx="8" filter="url(#shadow)"/>
+      <rect x="660" y="1075" width="260" height="40" fill="#f39c12" rx="8"/>
+      <text x="790" y="1100" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">
+        Age 18-44 (Low Risk)
+      </text>
+
+      <!-- Bar chart -->
+      <rect x="690" y="1140" width="180" height="30" fill="#e8e8e8" stroke="#bdc3c7" stroke-width="1" rx="3"/>
+      <rect x="690" y="1140" width="55" height="30" fill="#f1c40f" stroke="#d4ac0d" stroke-width="1" rx="3"/>
+
+      <!-- Error bars -->
+      <line x1="745" y1="1148" x2="755" y2="1148" stroke="#2c3e50" stroke-width="2"/>
+      <line x1="750" y1="1148" x2="750" y2="1162" stroke="#2c3e50" stroke-width="2"/>
+      <line x1="745" y1="1162" x2="755" y2="1162" stroke="#2c3e50" stroke-width="2"/>
+
+      <!-- Value label -->
+      <text x="720" y="1160" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#2c3e50">
+        CATE = 2.3
+      </text>
+
+      <!-- Statistics -->
+      <text x="790" y="1200" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#2c3e50">
+        95% CI: [1.2, 3.4]
+      </text>
+      <text x="790" y="1220" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#7f8c8d">
+        Additional deaths per 100k
+      </text>
+      <text x="790" y="1235" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#7f8c8d">
+        per 1°C warming
+      </text>
+
+      <!-- Sample size -->
+      <text x="790" y="1295" font-family="Arial, sans-serif" font-size="9" font-style="italic" text-anchor="middle" fill="#95a5a6">
+        n = 15,234 individuals
+      </text>
+    </g>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- SECTION 5: INTERPRETABILITY LAYER -->
+  <!-- ============================================ -->
+  <g id="interpretability">
+    <!-- Section title -->
+    <rect x="980" y="1020" width="370" height="35" fill="#34495e" rx="5"/>
+    <text x="1165" y="1043" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="white">
+      5. Interpretability: SHAP Values
+    </text>
+
+    <!-- Arrow from integration -->
+    <path d="M 1000 990 L 1165 1020" stroke="#f39c12" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+
+    <!-- Interpretability box -->
+    <rect x="990" y="1075" width="350" height="240" fill="#f0f8ff" stroke="#2980b9" stroke-width="2" rx="8" filter="url(#shadow)"/>
+
+    <!-- Question -->
+    <text x="1165" y="1105" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#2c3e50">
+      Which factors drive differential
+    </text>
+    <text x="1165" y="1125" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#2c3e50">
+      vulnerability?
+    </text>
+
+    <!-- SHAP importance bars -->
+    <g id="shap-bars">
+      <!-- Age -->
+      <rect x="1020" y="1150" width="210" height="20" fill="#3498db" rx="2"/>
+      <text x="1015" y="1164" font-family="Arial, sans-serif" font-size="10" text-anchor="end" fill="#2c3e50">Age</text>
+      <text x="1235" y="1164" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#2c3e50">0.42</text>
+
+      <!-- Baseline Health -->
+      <rect x="1020" y="1180" width="150" height="20" fill="#3498db" rx="2"/>
+      <text x="1015" y="1194" font-family="Arial, sans-serif" font-size="10" text-anchor="end" fill="#2c3e50">Health</text>
+      <text x="1175" y="1194" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#2c3e50">0.28</text>
+
+      <!-- SES -->
+      <rect x="1020" y="1210" width="120" height="20" fill="#3498db" rx="2"/>
+      <text x="1015" y="1224" font-family="Arial, sans-serif" font-size="10" text-anchor="end" fill="#2c3e50">SES</text>
+      <text x="1145" y="1224" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#2c3e50">0.18</text>
+
+      <!-- Healthcare Access -->
+      <rect x="1020" y="1240" width="75" height="20" fill="#3498db" rx="2"/>
+      <text x="1015" y="1254" font-family="Arial, sans-serif" font-size="10" text-anchor="end" fill="#2c3e50">Healthcare</text>
+      <text x="1100" y="1254" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#2c3e50">0.08</text>
+
+      <!-- Air Quality -->
+      <rect x="1020" y="1270" width="60" height="20" fill="#3498db" rx="2"/>
+      <text x="1015" y="1284" font-family="Arial, sans-serif" font-size="10" text-anchor="end" fill="#2c3e50">Air Quality</text>
+      <text x="1085" y="1284" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#2c3e50">0.04</text>
+    </g>
+
+    <!-- Footer note -->
+    <text x="1165" y="1305" font-family="Arial, sans-serif" font-size="9" font-style="italic" text-anchor="middle" fill="#7f8c8d">
+      Mean |SHAP value| for heterogeneity
+    </text>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- KEY INSIGHTS BOX -->
+  <!-- ============================================ -->
+  <g id="key-insights">
+    <rect x="50" y="1350" width="1300" height="220" fill="#ecf0f1" stroke="#95a5a6" stroke-width="2" rx="10" filter="url(#shadow)"/>
+    <rect x="50" y="1350" width="1300" height="40" fill="#34495e" rx="10"/>
+    <text x="700" y="1377" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="white">
+      Key Methodological Advantages
+    </text>
+
+    <!-- Three columns of insights -->
+    <!-- Column 1 -->
+    <text x="80" y="1415" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#2c3e50">
+      1. Causal Identification
+    </text>
+    <text x="80" y="1435" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+      • Controls for observed confounding
+    </text>
+    <text x="80" y="1453" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+      • DAG ensures valid causal assumptions
+    </text>
+    <text x="80" y="1471" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+      • Unconfounded if all confounders in X
+    </text>
+    <text x="80" y="1489" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+      • Temperature assignment quasi-random
+    </text>
+    <text x="80" y="1507" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+      • Conditional exchangeability: (Y⁰,Y¹) ⊥ T | X
+    </text>
+
+    <!-- Column 2 -->
+    <text x="480" y="1415" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#2c3e50">
+      2. Doubly Robust Protection
+    </text>
+    <text x="480" y="1435" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+      • Consistent if either model is correct
+    </text>
+    <text x="480" y="1453" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+      • Propensity score: e(X) = P(T=1|X)
+    </text>
+    <text x="480" y="1471" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+      • Outcome regression: μ(X,T) = E[Y|X,T]
+    </text>
+    <text x="480" y="1489" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+      • Efficiency gains from both models
+    </text>
+    <text x="480" y="1507" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+      • Reduces model misspecification bias
+    </text>
+
+    <!-- Column 3 -->
+    <text x="920" y="1415" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#2c3e50">
+      3. Effect Heterogeneity
+    </text>
+    <text x="920" y="1435" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+      • CATE: τ(X) varies by subpopulation
+    </text>
+    <text x="920" y="1453" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+      • Identifies vulnerable populations
+    </text>
+    <text x="920" y="1471" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+      • Age drives 5x heterogeneity in effects
+    </text>
+    <text x="920" y="1489" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+      • SHAP: interpretable effect modifiers
+    </text>
+    <text x="920" y="1507" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+      • Guides targeted adaptation policy
+    </text>
+
+    <!-- Bottom note -->
+    <text x="700" y="1545" font-family="Arial, sans-serif" font-size="10" font-style="italic" text-anchor="middle" fill="#7f8c8d">
+      Framework combines causal inference, machine learning, and interpretability for robust climate health attribution
+    </text>
+  </g>
+
+  <!-- Footer -->
+  <text x="700" y="1590" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#95a5a6">
+    Note: Values are illustrative. Actual estimates require epidemiological data with measured confounders and validated temperature exposure models.
+  </text>
+</svg>
