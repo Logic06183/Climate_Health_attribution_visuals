@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# Data files
+*.csv
+*.h5
+*.hdf5
+*.nc
+*.zarr
+data/
+!data/.gitkeep
+
+# R
+.Rhistory
+.RData
+.Rproj.user
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Output
+output/
+figures/
+plots/
+results/
+!figures/.gitkeep
+!plots/.gitkeep
+!results/.gitkeep
