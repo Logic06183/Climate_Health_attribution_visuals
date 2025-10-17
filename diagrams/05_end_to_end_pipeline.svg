@@ -1,0 +1,688 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1800" style="background-color: #ffffff;">
+  <defs>
+    <!-- Define gradients for visual depth -->
+    <linearGradient id="healthGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8f4f8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#b3d9e8;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="climateGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#fff4e6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffd9a3;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="modelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f0e6ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d1b3ff;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="auxGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8f5e9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#b3e0b3;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="processGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#fafafa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e0e0e0;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- Arrow marker -->
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#424242" />
+    </marker>
+    <marker id="arrowheadDashed" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#7b1fa2" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="700" y="35" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#1a1a1a">
+    End-to-End ML Pipeline: Heat Health Attribution Modeling
+  </text>
+
+  <!-- ========== LAYER 1: DATA COLLECTION ========== -->
+  <g id="data-collection-layer">
+    <!-- Layer background -->
+    <rect x="50" y="60" width="1300" height="180" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="2" rx="8"/>
+    <text x="70" y="85" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#424242">
+      1. DATA COLLECTION LAYER
+    </text>
+
+    <!-- Health Data -->
+    <g id="health-data">
+      <rect x="80" y="100" width="280" height="120" fill="url(#healthGrad)" stroke="#0277bd" stroke-width="2" rx="6"/>
+      <!-- Database icon -->
+      <g transform="translate(135, 115)">
+        <ellipse cx="25" cy="8" rx="25" ry="8" fill="#0277bd" opacity="0.3"/>
+        <rect x="0" y="8" width="50" height="30" fill="#0277bd" opacity="0.3"/>
+        <ellipse cx="25" cy="38" rx="25" ry="8" fill="#0277bd" opacity="0.5"/>
+        <ellipse cx="25" cy="8" rx="25" ry="8" fill="none" stroke="#0277bd" stroke-width="2"/>
+        <line x1="0" y1="8" x2="0" y2="38" stroke="#0277bd" stroke-width="2"/>
+        <line x1="50" y1="8" x2="50" y2="38" stroke="#0277bd" stroke-width="2"/>
+        <ellipse cx="25" cy="38" rx="25" ry="8" fill="none" stroke="#0277bd" stroke-width="2"/>
+      </g>
+      <text x="220" y="125" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#01579b">
+        Health Data
+      </text>
+      <text x="220" y="145" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+        • Mortality counts
+      </text>
+      <text x="220" y="162" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+        • Hospital admissions
+      </text>
+      <text x="220" y="179" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+        • ICD-10 codes
+      </text>
+      <text x="220" y="196" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+        • Demographics
+      </text>
+    </g>
+
+    <!-- Climate Data -->
+    <g id="climate-data">
+      <rect x="380" y="100" width="280" height="120" fill="url(#climateGrad)" stroke="#ef6c00" stroke-width="2" rx="6"/>
+      <!-- Satellite icon -->
+      <g transform="translate(435, 120)">
+        <rect x="15" y="0" width="20" height="15" fill="#ef6c00" opacity="0.4" rx="2"/>
+        <polygon points="25,15 10,30 40,30" fill="#ef6c00" opacity="0.3"/>
+        <rect x="0" y="5" width="10" height="3" fill="#ef6c00" opacity="0.5"/>
+        <rect x="40" y="5" width="10" height="3" fill="#ef6c00" opacity="0.5"/>
+        <circle cx="25" cy="38" r="3" fill="#ef6c00"/>
+        <line x1="25" y1="30" x2="25" y2="35" stroke="#ef6c00" stroke-width="2" stroke-dasharray="2,2"/>
+      </g>
+      <text x="520" y="125" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#e65100">
+        Climate Data
+      </text>
+      <text x="520" y="145" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+        • Temperature (Tmax, Tmin)
+      </text>
+      <text x="520" y="162" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+        • Humidity, precipitation
+      </text>
+      <text x="520" y="179" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+        • ERA5 reanalysis
+      </text>
+      <text x="520" y="196" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+        • Heat index metrics
+      </text>
+    </g>
+
+    <!-- Climate Models -->
+    <g id="climate-models">
+      <rect x="680" y="100" width="280" height="120" fill="url(#modelGrad)" stroke="#6a1b9a" stroke-width="2" rx="6"/>
+      <!-- Model icon -->
+      <g transform="translate(735, 120)">
+        <circle cx="25" cy="25" r="22" fill="none" stroke="#6a1b9a" stroke-width="2"/>
+        <path d="M 15,25 Q 20,15 25,25 T 35,25" fill="none" stroke="#6a1b9a" stroke-width="2"/>
+        <path d="M 15,25 Q 20,35 25,25 T 35,25" fill="none" stroke="#6a1b9a" stroke-width="2"/>
+        <circle cx="25" cy="25" r="3" fill="#6a1b9a"/>
+      </g>
+      <text x="820" y="125" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#4a148c">
+        Climate Models
+      </text>
+      <text x="820" y="145" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+        • CMIP6 factual
+      </text>
+      <text x="820" y="162" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+        • CMIP6 counterfactual
+      </text>
+      <text x="820" y="179" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+        • Multi-model ensemble
+      </text>
+      <text x="820" y="196" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+        • Attribution scenarios
+      </text>
+    </g>
+
+    <!-- Auxiliary Data -->
+    <g id="auxiliary-data">
+      <rect x="980" y="100" width="280" height="120" fill="url(#auxGrad)" stroke="#2e7d32" stroke-width="2" rx="6"/>
+      <!-- City icon -->
+      <g transform="translate(1035, 125)">
+        <rect x="5" y="20" width="12" height="20" fill="#2e7d32" opacity="0.4"/>
+        <rect x="20" y="10" width="12" height="30" fill="#2e7d32" opacity="0.5"/>
+        <rect x="35" y="15" width="12" height="25" fill="#2e7d32" opacity="0.4"/>
+        <line x1="0" y1="40" x2="52" y2="40" stroke="#2e7d32" stroke-width="2"/>
+      </g>
+      <text x="1120" y="125" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1b5e20">
+        Auxiliary Data
+      </text>
+      <text x="1120" y="145" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+        • Demographics (age, SES)
+      </text>
+      <text x="1120" y="162" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+        • Urban heat islands
+      </text>
+      <text x="1120" y="179" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+        • Air quality (PM2.5, O3)
+      </text>
+      <text x="1120" y="196" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+        • Land use patterns
+      </text>
+    </g>
+  </g>
+
+  <!-- Arrows from data to preprocessing -->
+  <line x1="220" y1="220" x2="220" y2="260" stroke="#424242" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="520" y1="220" x2="520" y2="260" stroke="#424242" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="820" y1="220" x2="820" y2="260" stroke="#424242" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="1120" y1="220" x2="1120" y2="260" stroke="#424242" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- ========== LAYER 2: PREPROCESSING PIPELINE ========== -->
+  <g id="preprocessing-layer">
+    <rect x="50" y="260" width="1300" height="200" fill="#fafafa" stroke="#9e9e9e" stroke-width="2" rx="8"/>
+    <text x="70" y="285" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#424242">
+      2. PREPROCESSING PIPELINE
+    </text>
+
+    <!-- Preprocessing steps -->
+    <g id="preprocessing-steps">
+      <!-- Step 1: Data Cleaning -->
+      <rect x="80" y="300" width="230" height="70" fill="url(#processGrad)" stroke="#616161" stroke-width="2" rx="4"/>
+      <text x="195" y="325" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">
+        Data Cleaning &amp;
+      </text>
+      <text x="195" y="343" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">
+        Quality Control
+      </text>
+      <text x="195" y="360" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#616161">
+        Missing data, outliers, validation
+      </text>
+
+      <!-- Arrow -->
+      <line x1="310" y1="335" x2="340" y2="335" stroke="#424242" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+      <!-- Step 2: Temporal Alignment -->
+      <rect x="340" y="300" width="230" height="70" fill="url(#processGrad)" stroke="#616161" stroke-width="2" rx="4"/>
+      <text x="455" y="325" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">
+        Temporal Alignment
+      </text>
+      <text x="455" y="343" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">
+        (Daily Resolution)
+      </text>
+      <text x="455" y="360" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#616161">
+        Synchronize time series
+      </text>
+
+      <!-- Arrow -->
+      <line x1="570" y1="335" x2="600" y2="335" stroke="#424242" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+      <!-- Step 3: Spatial Matching -->
+      <rect x="600" y="300" width="230" height="70" fill="url(#processGrad)" stroke="#616161" stroke-width="2" rx="4"/>
+      <text x="715" y="325" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">
+        Spatial Matching
+      </text>
+      <text x="715" y="343" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">
+        (Grid to Region)
+      </text>
+      <text x="715" y="360" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#616161">
+        Spatial aggregation, interpolation
+      </text>
+
+      <!-- Arrow -->
+      <line x1="830" y1="335" x2="860" y2="335" stroke="#424242" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+      <!-- Step 4: Feature Engineering -->
+      <rect x="860" y="300" width="230" height="70" fill="url(#processGrad)" stroke="#616161" stroke-width="2" rx="4"/>
+      <text x="975" y="325" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#212121">
+        Feature Engineering
+      </text>
+      <text x="975" y="343" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#424242">
+        Heat index, lag features,
+      </text>
+      <text x="975" y="360" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#424242">
+        rolling means, interactions
+      </text>
+
+      <!-- Step 5: Train/Val/Test Split -->
+      <rect x="370" y="385" width="660" height="60" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="4"/>
+      <text x="700" y="408" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0d47a1">
+        Train / Validation / Test Split
+      </text>
+      <text x="470" y="428" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#424242">
+        Train: 70%
+      </text>
+      <text x="700" y="428" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#424242">
+        Validation: 15%
+      </text>
+      <text x="930" y="428" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#424242">
+        Test: 15%
+      </text>
+      <line x1="550" y1="395" x2="550" y2="435" stroke="#1565c0" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="850" y1="395" x2="850" y2="435" stroke="#1565c0" stroke-width="1" stroke-dasharray="4,4"/>
+    </g>
+  </g>
+
+  <!-- Arrow from preprocessing to models -->
+  <line x1="700" y1="460" x2="700" y2="500" stroke="#424242" stroke-width="3" marker-end="url(#arrowhead)"/>
+
+  <!-- ========== LAYER 3: MODEL TRAINING ========== -->
+  <g id="model-training-layer">
+    <rect x="50" y="500" width="1300" height="180" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2" rx="8"/>
+    <text x="70" y="525" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#4a148c">
+      3. MODEL TRAINING LAYER (Parallel Training)
+    </text>
+
+    <!-- Model 1: DLNM -->
+    <g id="model-dlnm">
+      <rect x="90" y="540" width="220" height="120" fill="#fff3e0" stroke="#e65100" stroke-width="2" rx="6"/>
+      <text x="200" y="565" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#bf360c">
+        DLNM
+      </text>
+      <text x="200" y="585" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#424242">
+        Distributed Lag
+      </text>
+      <text x="200" y="602" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#424242">
+        Non-Linear Model
+      </text>
+      <text x="200" y="625" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#616161" font-style="italic">
+        Traditional baseline
+      </text>
+      <text x="200" y="645" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#616161">
+        Cross-basis functions
+      </text>
+    </g>
+
+    <!-- Model 2: XGBoost -->
+    <g id="model-xgboost">
+      <rect x="340" y="540" width="220" height="120" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2" rx="6"/>
+      <text x="450" y="565" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1b5e20">
+        XGBoost
+      </text>
+      <text x="450" y="585" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#424242">
+        Gradient Boosted
+      </text>
+      <text x="450" y="602" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#424242">
+        Trees
+      </text>
+      <text x="450" y="625" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#616161" font-style="italic">
+        Ensemble method
+      </text>
+      <text x="450" y="645" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#616161">
+        Feature importance
+      </text>
+    </g>
+
+    <!-- Model 3: LSTM -->
+    <g id="model-lstm">
+      <rect x="590" y="540" width="220" height="120" fill="#e3f2fd" stroke="#0277bd" stroke-width="2" rx="6"/>
+      <text x="700" y="565" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#01579b">
+        LSTM
+      </text>
+      <text x="700" y="585" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#424242">
+        Long Short-Term
+      </text>
+      <text x="700" y="602" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#424242">
+        Memory Network
+      </text>
+      <text x="700" y="625" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#616161" font-style="italic">
+        Deep learning
+      </text>
+      <text x="700" y="645" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#616161">
+        Temporal sequences
+      </text>
+    </g>
+
+    <!-- Model 4: Transformer -->
+    <g id="model-transformer">
+      <rect x="840" y="540" width="220" height="120" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2" rx="6"/>
+      <text x="950" y="565" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#4a148c">
+        Transformer
+      </text>
+      <text x="950" y="585" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#424242">
+        Self-Attention
+      </text>
+      <text x="950" y="602" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#424242">
+        Architecture
+      </text>
+      <text x="950" y="625" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#616161" font-style="italic">
+        Attention-based
+      </text>
+      <text x="950" y="645" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#616161">
+        Long-range deps.
+      </text>
+    </g>
+
+    <!-- Model 5: GNN -->
+    <g id="model-gnn">
+      <rect x="1090" y="540" width="220" height="120" fill="#fce4ec" stroke="#c2185b" stroke-width="2" rx="6"/>
+      <text x="1200" y="565" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#880e4f">
+        GNN
+      </text>
+      <text x="1200" y="585" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#424242">
+        Graph Neural
+      </text>
+      <text x="1200" y="602" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#424242">
+        Network
+      </text>
+      <text x="1200" y="625" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#616161" font-style="italic">
+        Spatial-temporal
+      </text>
+      <text x="1200" y="645" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#616161">
+        Regional interactions
+      </text>
+    </g>
+  </g>
+
+  <!-- Arrows from models to ensemble -->
+  <line x1="200" y1="660" x2="520" y2="710" stroke="#424242" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="450" y1="660" x2="620" y2="710" stroke="#424242" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="700" y1="660" x2="700" y2="710" stroke="#424242" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="950" y1="660" x2="780" y2="710" stroke="#424242" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="1200" y1="660" x2="880" y2="710" stroke="#424242" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- ========== LAYER 4: ENSEMBLE & INTEGRATION ========== -->
+  <g id="ensemble-layer">
+    <rect x="50" y="710" width="1300" height="150" fill="#fff8e1" stroke="#f57f17" stroke-width="2" rx="8"/>
+    <text x="70" y="735" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#f57f17">
+      4. ENSEMBLE &amp; INTEGRATION
+    </text>
+
+    <!-- Super Learner box -->
+    <rect x="320" y="750" width="760" height="90" fill="#ffecb3" stroke="#ff6f00" stroke-width="3" rx="6"/>
+    <text x="700" y="775" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#e65100">
+      Super Learner Meta-Model
+    </text>
+    <text x="700" y="795" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#424242">
+      Weighted ensemble combining all base models
+    </text>
+
+    <!-- Model weights -->
+    <text x="380" y="815" font-family="Arial, sans-serif" font-size="10" fill="#616161">
+      w₁=0.15 (DLNM)
+    </text>
+    <text x="530" y="815" font-family="Arial, sans-serif" font-size="10" fill="#616161">
+      w₂=0.25 (XGBoost)
+    </text>
+    <text x="680" y="815" font-family="Arial, sans-serif" font-size="10" fill="#616161">
+      w₃=0.22 (LSTM)
+    </text>
+    <text x="830" y="815" font-family="Arial, sans-serif" font-size="10" fill="#616161">
+      w₄=0.20 (Transformer)
+    </text>
+    <text x="980" y="815" font-family="Arial, sans-serif" font-size="10" fill="#616161">
+      w₅=0.18 (GNN)
+    </text>
+
+    <text x="700" y="835" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#616161" font-style="italic">
+      Cross-validation for optimal weight optimization
+    </text>
+  </g>
+
+  <!-- Arrow from ensemble to attribution -->
+  <line x1="700" y1="860" x2="700" y2="900" stroke="#424242" stroke-width="3" marker-end="url(#arrowhead)"/>
+
+  <!-- ========== LAYER 5: ATTRIBUTION ANALYSIS ========== -->
+  <g id="attribution-layer">
+    <rect x="50" y="900" width="1300" height="130" fill="#e8eaf6" stroke="#3f51b5" stroke-width="2" rx="8"/>
+    <text x="70" y="925" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1a237e">
+      5. ATTRIBUTION ANALYSIS
+    </text>
+
+    <!-- Attribution steps -->
+    <rect x="120" y="945" width="350" height="65" fill="#c5cae9" stroke="#3949ab" stroke-width="2" rx="4"/>
+    <text x="295" y="965" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a237e">
+      Counterfactual Scenarios
+    </text>
+    <text x="295" y="983" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Apply factual vs. counterfactual climate
+    </text>
+    <text x="295" y="1000" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Generate predicted health outcomes
+    </text>
+
+    <line x1="470" y1="977" x2="510" y2="977" stroke="#424242" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+    <rect x="510" y="945" width="350" height="65" fill="#c5cae9" stroke="#3949ab" stroke-width="2" rx="4"/>
+    <text x="685" y="965" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a237e">
+      Attributable Fraction (AF)
+    </text>
+    <text x="685" y="983" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      AF = (Deaths_factual - Deaths_counterfactual) /
+    </text>
+    <text x="685" y="1000" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Deaths_factual × 100%
+    </text>
+
+    <line x1="860" y1="977" x2="900" y2="977" stroke="#424242" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+    <rect x="900" y="945" width="350" height="65" fill="#c5cae9" stroke="#3949ab" stroke-width="2" rx="4"/>
+    <text x="1075" y="965" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a237e">
+      Uncertainty Quantification
+    </text>
+    <text x="1075" y="983" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Monte Carlo simulations (10,000 iterations)
+    </text>
+    <text x="1075" y="1000" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      95% confidence intervals
+    </text>
+  </g>
+
+  <!-- Arrows to explainability and outputs (split) -->
+  <line x1="700" y1="1030" x2="350" y2="1080" stroke="#424242" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="700" y1="1030" x2="1050" y2="1080" stroke="#424242" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- ========== LAYER 6: EXPLAINABILITY (Left) ========== -->
+  <g id="explainability-layer">
+    <rect x="50" y="1080" width="600" height="180" fill="#e0f2f1" stroke="#00695c" stroke-width="2" rx="8"/>
+    <text x="70" y="1105" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#004d40">
+      6. EXPLAINABILITY LAYER
+    </text>
+
+    <!-- SHAP -->
+    <rect x="80" y="1120" width="170" height="120" fill="#b2dfdb" stroke="#00897b" stroke-width="2" rx="4"/>
+    <text x="165" y="1145" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#004d40">
+      SHAP Analysis
+    </text>
+    <text x="165" y="1165" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      • Feature importance
+    </text>
+    <text x="165" y="1182" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      • Interaction effects
+    </text>
+    <text x="165" y="1199" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      • Marginal contributions
+    </text>
+    <text x="165" y="1216" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      • Waterfall plots
+    </text>
+
+    <!-- LIME -->
+    <rect x="270" y="1120" width="170" height="120" fill="#b2dfdb" stroke="#00897b" stroke-width="2" rx="4"/>
+    <text x="355" y="1145" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#004d40">
+      LIME
+    </text>
+    <text x="355" y="1160" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Local Interpretable
+    </text>
+    <text x="355" y="1177" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Model-Agnostic
+    </text>
+    <text x="355" y="1194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Explanations
+    </text>
+    <text x="355" y="1211" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Instance-level insights
+    </text>
+
+    <!-- Attention Visualization -->
+    <rect x="460" y="1120" width="170" height="120" fill="#b2dfdb" stroke="#00897b" stroke-width="2" rx="4"/>
+    <text x="545" y="1140" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#004d40">
+      Attention
+    </text>
+    <text x="545" y="1157" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#004d40">
+      Visualization
+    </text>
+    <text x="545" y="1177" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Transformer attention
+    </text>
+    <text x="545" y="1194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      weights heatmaps
+    </text>
+    <text x="545" y="1211" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Temporal patterns
+    </text>
+  </g>
+
+  <!-- ========== LAYER 7: OUTPUTS & DEPLOYMENT (Right) ========== -->
+  <g id="outputs-layer">
+    <rect x="750" y="1080" width="600" height="280" fill="#fbe9e7" stroke="#d84315" stroke-width="2" rx="8"/>
+    <text x="770" y="1105" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#bf360c">
+      7. OUTPUTS &amp; DEPLOYMENT
+    </text>
+
+    <!-- Output 1: Attribution Estimates -->
+    <rect x="780" y="1120" width="260" height="65" fill="#ffccbc" stroke="#ff5722" stroke-width="2" rx="4"/>
+    <text x="910" y="1140" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#bf360c">
+      Attribution Estimates
+    </text>
+    <text x="910" y="1158" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Point estimates with 95% CI
+    </text>
+    <text x="910" y="1175" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Regional and temporal breakdowns
+    </text>
+
+    <!-- Output 2: Interactive Dashboards -->
+    <rect x="1060" y="1120" width="260" height="65" fill="#ffccbc" stroke="#ff5722" stroke-width="2" rx="4"/>
+    <text x="1190" y="1140" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#bf360c">
+      Interactive Dashboards
+    </text>
+    <text x="1190" y="1158" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Real-time visualizations
+    </text>
+    <text x="1190" y="1175" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Plotly/Dash web interface
+    </text>
+
+    <!-- Output 3: Early Warning System -->
+    <rect x="780" y="1200" width="260" height="65" fill="#ffccbc" stroke="#ff5722" stroke-width="2" rx="4"/>
+    <text x="910" y="1220" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#bf360c">
+      Early Warning System
+    </text>
+    <text x="910" y="1238" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Real-time risk predictions
+    </text>
+    <text x="910" y="1255" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Alert notifications for high-risk days
+    </text>
+
+    <!-- Output 4: Policy Briefs -->
+    <rect x="1060" y="1200" width="260" height="65" fill="#ffccbc" stroke="#ff5722" stroke-width="2" rx="4"/>
+    <text x="1190" y="1220" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#bf360c">
+      Policy Briefs
+    </text>
+    <text x="1190" y="1238" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Automated report generation
+    </text>
+    <text x="1190" y="1255" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      Evidence-based recommendations
+    </text>
+
+    <!-- Output 5: API Endpoints -->
+    <rect x="920" y="1280" width="260" height="65" fill="#ffccbc" stroke="#ff5722" stroke-width="2" rx="4"/>
+    <text x="1050" y="1300" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#bf360c">
+      API Endpoints
+    </text>
+    <text x="1050" y="1318" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      RESTful API for external integration
+    </text>
+    <text x="1050" y="1335" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#424242">
+      JSON responses, authentication
+    </text>
+  </g>
+
+  <!-- ========== LAYER 8: FEEDBACK LOOP ========== -->
+  <g id="feedback-layer">
+    <rect x="50" y="1380" width="600" height="130" fill="#f1f8e9" stroke="#558b2f" stroke-width="2" rx="8"/>
+    <text x="70" y="1405" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#33691e">
+      8. CONTINUOUS IMPROVEMENT LOOP
+    </text>
+
+    <!-- Feedback components -->
+    <rect x="80" y="1420" width="170" height="70" fill="#dcedc8" stroke="#689f38" stroke-width="2" rx="4"/>
+    <text x="165" y="1440" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#33691e">
+      Online Learning
+    </text>
+    <text x="165" y="1458" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#424242">
+      Incremental model
+    </text>
+    <text x="165" y="1473" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#424242">
+      updates with new data
+    </text>
+
+    <rect x="270" y="1420" width="170" height="70" fill="#dcedc8" stroke="#689f38" stroke-width="2" rx="4"/>
+    <text x="355" y="1440" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#33691e">
+      Model Retraining
+    </text>
+    <text x="355" y="1458" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#424242">
+      Scheduled retraining
+    </text>
+    <text x="355" y="1473" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#424242">
+      (quarterly/annually)
+    </text>
+
+    <rect x="460" y="1420" width="170" height="70" fill="#dcedc8" stroke="#689f38" stroke-width="2" rx="4"/>
+    <text x="545" y="1440" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#33691e">
+      Performance
+    </text>
+    <text x="545" y="1455" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#33691e">
+      Monitoring
+    </text>
+    <text x="545" y="1473" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#424242">
+      Track metrics, drift detection
+    </text>
+
+    <!-- Feedback arrow back to top -->
+    <path d="M 350,1380 L 350,1360 L 100,1360 L 100,180 L 120,180"
+          fill="none" stroke="#7b1fa2" stroke-width="3" stroke-dasharray="8,4"
+          marker-end="url(#arrowheadDashed)"/>
+    <text x="180" y="1345" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#7b1fa2">
+      Feedback: New data, model updates
+    </text>
+  </g>
+
+  <!-- ========== LEGEND ========== -->
+  <g id="legend">
+    <rect x="750" y="1400" width="600" height="100" fill="#ffffff" stroke="#424242" stroke-width="2" rx="4"/>
+    <text x="1050" y="1425" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#212121">
+      LEGEND
+    </text>
+
+    <!-- Data type -->
+    <rect x="780" y="1440" width="30" height="20" fill="url(#healthGrad)" stroke="#0277bd" stroke-width="1"/>
+    <text x="820" y="1454" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+      Data Sources
+    </text>
+
+    <!-- Processing -->
+    <rect x="930" y="1440" width="30" height="20" fill="url(#processGrad)" stroke="#616161" stroke-width="1"/>
+    <text x="970" y="1454" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+      Processing Steps
+    </text>
+
+    <!-- Models -->
+    <rect x="1100" y="1440" width="30" height="20" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1"/>
+    <text x="1140" y="1454" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+      ML Models
+    </text>
+
+    <!-- Data flow arrow -->
+    <line x1="780" y1="1475" x2="830" y2="1475" stroke="#424242" stroke-width="2" marker-end="url(#arrowhead)"/>
+    <text x="840" y="1480" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+      Data Flow
+    </text>
+
+    <!-- Feedback arrow -->
+    <line x1="960" y1="1475" x2="1010" y2="1475" stroke="#7b1fa2" stroke-width="2"
+          stroke-dasharray="8,4" marker-end="url(#arrowheadDashed)"/>
+    <text x="1020" y="1480" font-family="Arial, sans-serif" font-size="11" fill="#424242">
+      Feedback Loop
+    </text>
+  </g>
+
+  <!-- Footer note -->
+  <text x="700" y="1550" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#757575" font-style="italic">
+    Comprehensive ML pipeline from data collection through deployment with continuous improvement
+  </text>
+  <text x="700" y="1570" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#9e9e9e">
+    All models trained in parallel • Super Learner ensemble • Multi-method explainability • Real-time deployment
+  </text>
+</svg>
