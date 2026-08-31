@@ -5,6 +5,11 @@ Shows the typical non-linear J-shaped or U-shaped curve with lag effects
 
 import matplotlib.pyplot as plt
 import numpy as np
+from pathlib import Path
+
+# Figures are written relative to this script, so the working directory does not matter.
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "figures"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 from scipy.interpolate import UnivariateSpline
 
 # Set up figure
@@ -130,7 +135,7 @@ props = dict(boxstyle='round', facecolor='wheat', alpha=0.8)
 fig.text(0.98, 0.02, textstr, fontsize=10, verticalalignment='bottom',
          horizontalalignment='right', bbox=props)
 
-plt.savefig('../figures/02_exposure_response.svg', format='svg', bbox_inches='tight', dpi=300)
-plt.savefig('../figures/02_exposure_response.png', format='png', bbox_inches='tight', dpi=300)
+plt.savefig(OUTPUT_DIR / "02_exposure_response.svg", format='svg', bbox_inches='tight', dpi=300)
+plt.savefig(OUTPUT_DIR / "02_exposure_response.png", format='png', bbox_inches='tight', dpi=300)
 print("Exposure-response diagram saved!")
 plt.show()

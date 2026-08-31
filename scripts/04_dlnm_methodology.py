@@ -7,6 +7,11 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle
 import numpy as np
+from pathlib import Path
+
+# Figures are written relative to this script, so the working directory does not matter.
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "figures"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Set up figure
 fig = plt.figure(figsize=(18, 12), dpi=300)
@@ -270,7 +275,7 @@ ax_workflow.text(6.8, 0.9, '⚠ Computationally intensive', fontsize=9, ha='left
 ax_workflow.text(6.8, 0.6, '⚠ Model uncertainty propagation needed', fontsize=9, ha='left')
 
 plt.tight_layout()
-plt.savefig('../figures/04_dlnm_methodology.svg', format='svg', bbox_inches='tight', dpi=300)
-plt.savefig('../figures/04_dlnm_methodology.png', format='png', bbox_inches='tight', dpi=300)
+plt.savefig(OUTPUT_DIR / "04_dlnm_methodology.svg", format='svg', bbox_inches='tight', dpi=300)
+plt.savefig(OUTPUT_DIR / "04_dlnm_methodology.png", format='png', bbox_inches='tight', dpi=300)
 print("DLNM methodology diagram saved!")
 plt.show()

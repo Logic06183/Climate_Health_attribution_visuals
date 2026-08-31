@@ -8,6 +8,11 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Circle
 import numpy as np
+from pathlib import Path
+
+# Figures are written relative to this script, so the working directory does not matter.
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "figures"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Set up figure
 fig, ax = plt.subplots(figsize=(16, 11), dpi=300)
@@ -201,7 +206,7 @@ ax.text(8.5, 0.45, '• Counterfactual derived from climate models (e.g., CMIP6)
 ax.text(8.5, 0.23, '• Epidemiological model (DLNM) captures temperature-mortality relationship', fontsize=9, ha='left')
 
 plt.tight_layout()
-plt.savefig('../figures/03_attribution_pathway.svg', format='svg', bbox_inches='tight', dpi=300)
-plt.savefig('../figures/03_attribution_pathway.png', format='png', bbox_inches='tight', dpi=300)
+plt.savefig(OUTPUT_DIR / "03_attribution_pathway.svg", format='svg', bbox_inches='tight', dpi=300)
+plt.savefig(OUTPUT_DIR / "03_attribution_pathway.png", format='png', bbox_inches='tight', dpi=300)
 print("Attribution pathway diagram saved!")
 plt.show()

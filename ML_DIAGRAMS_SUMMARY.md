@@ -194,7 +194,7 @@ Located in: `/figures/`
 
 ```bash
 # Navigate to scripts directory
-cd "/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations/scripts"
+cd scripts
 
 # Generate all diagrams
 python generate_ml_diagrams.py
@@ -433,32 +433,32 @@ seaborn >= 0.11.0
 
 ## File Locations Reference
 
-### Absolute Paths
+### Repository-relative paths
 
 **Scripts**:
 ```
-/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations/scripts/ml_01_enhanced_framework.py
-/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations/scripts/ml_02_methods_comparison.py
-/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations/scripts/ml_03_deep_learning_architecture.py
-/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations/scripts/ml_04_explainable_ai_workflow.py
-/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations/scripts/ml_05_spatial_temporal_pipeline.py
-/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations/scripts/generate_ml_diagrams.py
+scripts/ml_01_enhanced_framework.py
+scripts/ml_02_methods_comparison.py
+scripts/ml_03_deep_learning_architecture.py
+scripts/ml_04_explainable_ai_workflow.py
+scripts/ml_05_spatial_temporal_pipeline.py
+scripts/generate_ml_diagrams.py
 ```
 
 **Figures**:
 ```
-/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations/figures/ml_01_enhanced_framework.svg|.png
-/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations/figures/ml_02_methods_comparison.svg|.png
-/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations/figures/ml_03_deep_learning_architecture.svg|.png
-/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations/figures/ml_04_explainable_ai_workflow.svg|.png
-/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations/figures/ml_05_spatial_temporal_pipeline.svg|.png
+figures/ml_01_enhanced_framework.svg|.png
+figures/ml_02_methods_comparison.svg|.png
+figures/ml_03_deep_learning_architecture.svg|.png
+figures/ml_04_explainable_ai_workflow.svg|.png
+figures/ml_05_spatial_temporal_pipeline.svg|.png
 ```
 
 **Documentation**:
 ```
-/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations/ML_DIAGRAMS_GUIDE.md
-/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations/ML_DIAGRAMS_SUMMARY.md
-/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations/requirements.txt
+ML_DIAGRAMS_GUIDE.md
+ML_DIAGRAMS_SUMMARY.md
+requirements.txt
 ```
 
 ---

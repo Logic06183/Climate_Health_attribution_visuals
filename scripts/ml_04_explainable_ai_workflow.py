@@ -21,6 +21,10 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle, Circle, Wedge, Polygon
 import numpy as np
+from pathlib import Path
+
+# Figures are written relative to this script, not to an absolute local path.
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "figures"
 
 def create_explainable_ai_workflow():
     """
@@ -422,10 +426,11 @@ if __name__ == "__main__":
     fig, ax = create_explainable_ai_workflow()
 
     # Save outputs
-    output_svg = '/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations/figures/ml_04_explainable_ai_workflow.svg'
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_svg = OUTPUT_DIR / "ml_04_explainable_ai_workflow.svg"
     plt.savefig(output_svg, format='svg', bbox_inches='tight', dpi=300)
 
-    output_png = '/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations/figures/ml_04_explainable_ai_workflow.png'
+    output_png = OUTPUT_DIR / "ml_04_explainable_ai_workflow.png"
     plt.savefig(output_png, format='png', bbox_inches='tight', dpi=300)
 
     print(f"Explainable AI Workflow diagram saved!")

@@ -54,7 +54,8 @@ def generate_all_ml_diagrams():
     print()
 
     # Base output directory
-    base_dir = Path('/Users/craig/Library/Mobile Documents/com~apple~CloudDocs/Climate_Health_attribution_visuals-visualizations')
+    # Output is resolved relative to this script so the repository is portable.
+    base_dir = Path(__file__).resolve().parent.parent
     figures_dir = base_dir / 'figures'
 
     # Ensure figures directory exists

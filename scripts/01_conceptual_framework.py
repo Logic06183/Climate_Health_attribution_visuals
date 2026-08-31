@@ -7,6 +7,11 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 import numpy as np
+from pathlib import Path
+
+# Figures are written relative to this script, so the working directory does not matter.
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "figures"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Set up figure with high DPI for publication quality
 fig, ax = plt.subplots(figsize=(14, 10), dpi=300)
@@ -152,7 +157,7 @@ ax.text(5.4, 1.1, '• Counterfactual definition', fontsize=8.5, ha='left')
 ax.text(5.4, 0.85, '• Health data quality and completeness', fontsize=8.5, ha='left')
 
 plt.tight_layout()
-plt.savefig('../figures/01_conceptual_framework.svg', format='svg', bbox_inches='tight', dpi=300)
-plt.savefig('../figures/01_conceptual_framework.png', format='png', bbox_inches='tight', dpi=300)
+plt.savefig(OUTPUT_DIR / "01_conceptual_framework.svg", format='svg', bbox_inches='tight', dpi=300)
+plt.savefig(OUTPUT_DIR / "01_conceptual_framework.png", format='png', bbox_inches='tight', dpi=300)
 print("Conceptual framework diagram saved!")
 plt.show()
