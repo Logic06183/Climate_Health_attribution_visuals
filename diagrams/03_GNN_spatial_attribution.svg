@@ -17,7 +17,7 @@
     GNN Architecture
   </text>
   <text x="1330" y="90" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#2c3e50">
-    Predictions & Outputs
+    Predictions &amp; Outputs
   </text>
 
   <!-- ========== URBAN NETWORK GRAPH (LEFT) ========== -->
@@ -124,7 +124,7 @@
     <g id="size-legend" transform="translate(60, 630)">
       <text x="0" y="0" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#2c3e50">Node Size = Population:</text>
       <circle cx="15" cy="30" r="10" fill="#6c757d" opacity="0.7" stroke="#fff" stroke-width="2"/>
-      <text x="30" y="35" font-family="Arial, sans-serif" font-size="10" fill="#495057">Small (< 1M)</text>
+      <text x="30" y="35" font-family="Arial, sans-serif" font-size="10" fill="#495057">Small (&lt; 1M)</text>
 
       <circle cx="15" cy="60" r="15" fill="#6c757d" opacity="0.7" stroke="#fff" stroke-width="2"/>
       <text x="35" y="65" font-family="Arial, sans-serif" font-size="10" fill="#495057">Medium (1-5M)</text>

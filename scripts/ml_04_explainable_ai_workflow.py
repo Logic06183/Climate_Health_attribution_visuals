@@ -414,9 +414,14 @@ def create_explainable_ai_workflow():
                fontsize=8, ha='left', va='center', fontweight='bold')
 
     # ============ FOOTER ============
-    ax.text(10, 0.2,
+    ax.text(10, 0.4,
             'XAI ensures ML models are transparent, trustworthy, and actionable | Critical for clinical and policy applications',
             fontsize=8, ha='center', style='italic', color=colors['text_dark'], alpha=0.6)
+
+    ax.text(10, 0.12,
+            'Note: Values are illustrative. Actual estimates require epidemiological data '
+            'with measured confounders and validated temperature exposure models.',
+            fontsize=7, ha='center', color=colors['text_dark'], alpha=0.55)
 
     plt.tight_layout()
     return fig, ax
