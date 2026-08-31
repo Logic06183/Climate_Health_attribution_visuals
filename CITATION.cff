@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use these diagrams, please cite this repository."
+title: "Climate Health Attribution Visuals"
+abstract: >-
+  Publication-quality diagrams for climate and health attribution methods,
+  covering distributed lag non-linear models, transformer and DLNM hybrids,
+  graph neural networks for spatial attribution, causal machine learning,
+  end-to-end analysis pipelines, and explainable AI workflows.
+type: software
+authors:
+  - given-names: "Craig John"
+    family-names: "Parker"
+    orcid: "https://orcid.org/0000-0003-2517-929X"
+license: MIT
+repository-code: "https://github.com/Logic06183/Climate_Health_attribution_visuals"
+keywords:
+  - climate and health
+  - heat exposure
+  - attribution
+  - distributed lag non-linear models
+  - explainable AI
+  - scientific visualisation
