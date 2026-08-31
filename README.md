@@ -1,45 +1,38 @@
-# Climate Health Attribution Research
+# Climate_Health_attribution_visuals
 
-This repository contains research on climate health attribution using git worktrees for parallel development.
+Publication-quality diagrams for climate and health attribution methods: how heat exposure is linked to health outcomes, and where statistical and machine learning approaches fit in that chain.
 
-## Repository Structure
+Everything here is generated from Python. The SVGs in `diagrams/` are build outputs, so edit the scripts rather than the vectors.
 
-This is the main worktree containing shared resources and documentation.
+## Diagrams
 
-## Git Worktrees
+| File | Shows |
+|---|---|
+| `01_DLNM_framework.svg` | Distributed lag non-linear model structure |
+| `02_Transformer_DLNM_hybrid.svg` | Transformer and DLNM hybrid architecture |
+| `03_GNN_spatial_attribution.svg` | Graph neural network for spatial attribution |
+| `04_causal_ML_framework.svg` | Causal machine learning framework |
+| `05_end_to_end_pipeline.svg` | End to end analysis pipeline |
+| `06_explainable_AI_workflow.svg` | Explainable AI workflow, SHAP based |
 
-This project uses git worktrees to develop different aspects independently:
+## Building
 
-- **main** (this directory): Shared documentation and configuration
-- **visualizations**: Scientific visualizations and figures
-- **data-analysis**: Data processing and statistical analysis
-- **modeling**: Attribution modeling and methods
-
-## Working with Worktrees
-
-### Switching between worktrees
-Navigate to the appropriate directory for your work:
 ```bash
-cd ../Climate_Health_attribution_visuals-visualizations  # For visualization work
-cd ../Climate_Health_attribution_visuals-data-analysis   # For data analysis
-cd ../Climate_Health_attribution_visuals-modeling        # For modeling work
+pip install -r requirements.txt
+python scripts/generate_all_diagrams.py   # conceptual and methods figures
+python scripts/generate_ml_diagrams.py    # machine learning figures
 ```
 
-### Viewing all worktrees
-```bash
-git worktree list
-```
+Individual figures can be built from their numbered script in `scripts/`. Figures are drawn at 300 dpi for print.
 
-### Creating new worktrees
-```bash
-git worktree add -b <branch-name> <path> <base-branch>
-```
+## Documentation
 
-### Removing worktrees
-```bash
-git worktree remove <path>
-```
+`CONCEPTUAL_FRAMEWORK.md` sets out the attribution framework the diagrams illustrate. `DIAGRAM_INDEX.md` maps each figure to its script. `ML_INNOVATIONS.md` covers the machine learning methods shown.
 
-## Getting Started
+## Context
 
-Each worktree has its own branch and can be worked on independently. Changes can be merged between branches as needed.
+Methods figures for heat and health work at the [HE²AT Center](https://www.he2at.com/), Wits Planetary Health Research. No participant data is used or stored here.
+
+## Licence
+
+MIT, see `LICENSE`.
