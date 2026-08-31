@@ -80,7 +80,7 @@ def main():
 
     if success_count == total_count:
         print("\n🎉 All diagrams generated successfully!")
-        print("Check the ../figures/ directory for output files (SVG and PNG)")
+        print("Check the figures/ directory for output files (SVG and PNG)")
         return 0
     else:
         print("\n⚠ Some diagrams failed to generate. Check errors above.")
